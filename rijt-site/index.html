@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Daan van der Rijt — 3D artist and media design student.">
+<title>Daan van der Rijt — Homepage</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto+Mono:wght@400;500;700&display=swap');
+
+:root{
+  --blue:#0800ff; --sky:#438bff; --cyan:#49e5dc; --green:#087b19;
+  --pink:#f20c83; --orange:#ff6900; --yellow:#f6ee00; --paper:#e9e6d5;
+  --ink:#10102b; --shadow:#05051c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:"Roboto Mono",monospace;
+  background:#0505d8;
+  background-image:linear-gradient(180deg,#0900ed 0 115px,#1557e7 115px 190px,#a5baff 190px 245px,#07811d 245px 100%);
+  min-height:100vh; overflow-x:hidden;
+}
+body:before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:10; opacity:.12;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,#000 3px 4px);
+}
+.scene{position:relative;max-width:1180px;margin:auto;padding:35px 28px 80px}
+.topbar{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:12px;letter-spacing:2px;text-shadow:2px 2px #000}
+.topbar a{color:#fff;text-decoration:none;border-bottom:1px dashed white;padding-bottom:4px}
+.hero{height:345px;position:relative;display:flex;align-items:center}
+.hero-title{
+  position:relative;z-index:2;margin:0;color:#53d9d4;font-family:"Press Start 2P",monospace;
+  font-size:clamp(42px,8vw,100px);line-height:1.2;letter-spacing:-7px;
+  text-shadow:5px 5px 0 #07575b,10px 10px 0 #001b35,14px 17px 0 rgba(0,0,0,.65);
+  transform:skewY(-5deg);max-width:720px;
+}
+.hero-title span{display:block;color:#f8f2d9;font-size:clamp(17px,3vw,30px);letter-spacing:1px;margin-top:22px;text-shadow:3px 3px #07105c}
+#scene3d{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+.marquee{margin-top:16px;border:4px ridge #c0c0c0;background:#000;color:#39ff14;font-size:12px;letter-spacing:2px;overflow:hidden;white-space:nowrap;padding:7px 0}
+.track{display:flex;width:max-content;animation:scroll 20s linear infinite;text-shadow:0 0 6px #39ff14}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.badges{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.badges b{background:#c0c0c0;color:#000;border:3px outset #fff;padding:6px 9px;font-size:10px;letter-spacing:1px;text-shadow:none}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:22px;position:relative;z-index:3}
+.sidebar{
+  background:linear-gradient(135deg,#43c9c1,#087b78 60%,#034b57);
+  border:7px ridge #57d8d0;padding:24px 22px;color:#fff;
+  box-shadow:12px 14px 0 #001c27, inset 0 0 25px #001c3d66;
+  transform:perspective(700px) rotateY(2deg);
+}
+.sidebar h2,.panel h2,.section-kicker{
+  font-family:"Press Start 2P",monospace;text-transform:uppercase;
+}
+.sidebar h2{font-size:13px;line-height:1.8;color:#fff4d5;text-shadow:2px 3px #164c4d;margin:0 0 12px}
+.side-block{padding:10px 0 18px;border-bottom:2px solid #c5fff1;margin-bottom:12px}
+.side-block:last-child{border:0}
+.side-block p{font-size:12px;line-height:1.7;margin:5px 0;overflow-wrap:anywhere}
+.side-block a{color:#fff}
+.main{display:flex;flex-direction:column;gap:17px}
+.panel{
+  background:var(--paper);border:7px ridge #fff;padding:22px 25px 24px;
+  box-shadow:10px 12px 0 #00120a, inset 0 0 0 2px #c5c1b2;
+  position:relative;min-height:145px;
+}
+.panel:after{content:"";position:absolute;right:0;top:0;width:18px;height:18px;background:#fff;clip-path:polygon(0 0,100% 0,100% 100%)}
+.panel h2{font-size:14px;color:#101a70;margin:0 0 19px;padding-bottom:12px;border-bottom:2px solid #17236d;letter-spacing:-.5px}
+.panel p,.panel li{font-size:13px;line-height:1.75}
+.panel p{margin:8px 0}
+.entry{margin:0 0 18px}
+.entry:last-child{margin-bottom:0}
+.entry-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.entry strong{font-size:14px}
+.date{font-size:11px;color:#4c4c6a;font-weight:700}
+.sub{font-size:12px;color:#41415b;margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{background:#15166b;color:#fff;padding:7px 9px;font-size:11px;box-shadow:3px 3px #a5a18e}
+.footer{margin-top:30px;text-align:center;color:#fff;font-size:10px;letter-spacing:2px;text-shadow:2px 2px #000}
+.controls{display:flex;gap:10px;align-items:center}
+.controls button{
+  font:11px "Press Start 2P",monospace;color:#fff;background:#ed087a;border:3px outset #ff91c8;
+  padding:10px 12px;cursor:pointer;box-shadow:4px 4px #000
+}
+.controls button:active{transform:translate(3px,3px);box-shadow:1px 1px #000}
+.blink{animation:blink 1.2s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+@media(max-width:760px){
+ .scene{padding:22px 15px 50px}.hero-title{letter-spacing:-4px}
+ .hero{height:380px;align-items:flex-start;padding-top:28px}.layout{grid-template-columns:1fr}
+ .sidebar{transform:none;display:grid;grid-template-columns:1fr 1fr;gap:5px 18px}
+ .side-block{margin:0}.panel{padding:18px 16px}.topbar{font-size:9px}
+}
+@media print{
+ body{background:#fff!important}.scene{max-width:none;padding:0}.topbar,.controls,.footer,.marquee,#scene3d{display:none}
+ .hero{height:180px}.layout{grid-template-columns:220px 1fr}.panel,.sidebar{break-inside:avoid;box-shadow:none}
+ body:before{display:none}
+}
+
+@media screen{
+.hero-title{animation:titleGlow 3s ease-in-out infinite}
+@keyframes titleGlow{50%{filter:drop-shadow(0 0 16px #49e5dc) brightness(1.15)}}
+.marquee{animation:marqueeGlow 2.4s ease-in-out infinite}
+@keyframes marqueeGlow{50%{box-shadow:0 0 18px #39ff14}}
+.controls button{animation:btnGlow 2s ease-in-out infinite}
+@keyframes btnGlow{50%{box-shadow:4px 4px #000,0 0 22px #ff2d9b}}
+.sidebar{animation:sideGlow 5.3s infinite}
+@keyframes sideGlow{
+ 0%,100%{box-shadow:12px 14px 0 #001c27,inset 0 0 25px 0 #001c3d66;animation-timing-function:cubic-bezier(.6,0,.2,1)}
+ 17%{box-shadow:12px 14px 0 #001c27,inset 0 0 55px 12px #8ffff5cc;animation-timing-function:cubic-bezier(.3,.7,.4,1)}
+ 31%{box-shadow:12px 14px 0 #001c27,inset 0 0 30px 3px #49e5dc55;animation-timing-function:cubic-bezier(.7,0,.3,1)}
+ 44%{box-shadow:12px 14px 0 #001c27,inset 0 0 70px 18px #8ffff599;animation-timing-function:cubic-bezier(.2,.6,.2,1)}
+ 78%{box-shadow:12px 14px 0 #001c27,inset 0 0 28px 2px #49e5dc33;animation-timing-function:ease-in}
+}
+.panel{animation:popIn .7s ease-out backwards}
+.panel:nth-child(2){animation-delay:.15s}
+.panel:nth-child(3){animation-delay:.3s}
+.panel:nth-child(4){animation-delay:.45s}
+@keyframes popIn{from{opacity:0;translate:0 30px}}
+}
+@page{size:A4;margin:12mm}
+@media print{
+ body{min-height:0;background-image:none!important}
+ .scene{padding:0}
+ .hero{height:auto;display:block;padding:0 0 22px}
+ .hero-title{font-size:48px;letter-spacing:-3px;transform:none;color:#087b78;text-shadow:none}
+ .hero-title span{font-size:19px;margin-top:8px;color:#101a70;text-shadow:none}
+ .blink{display:none}
+ .layout{grid-template-columns:205px 1fr;gap:16px}
+ .sidebar{display:block;transform:none;background:none;color:#10102b;border:2px solid #087b78;padding:14px;box-shadow:none}
+ .sidebar h2{color:#087b78;text-shadow:none;font-size:11px}
+ .side-block{margin-bottom:8px;padding:5px 0 10px;border-color:#087b78}
+ .side-block p{font-size:10.5px;line-height:1.5}
+ .side-block a{color:#10102b}
+ .main{gap:12px}
+ .panel{background:none;border:2px solid #101a70;padding:14px;min-height:0;box-shadow:none}
+ .panel:after{display:none}
+ .tag{background:none;color:#10102b;border:1px solid #15166b;box-shadow:none}
+}
+.home{position:relative;z-index:3;max-width:620px;margin:10px auto 0;text-align:center}
+.home .panel{min-height:0}
+.enter{display:inline-block;margin:18px 0 6px;font:12px "Press Start 2P",monospace;color:#fff;text-decoration:none;background:#ed087a;border:3px outset #ff91c8;padding:15px 18px;box-shadow:4px 4px #000;animation:btnGlow 2s ease-in-out infinite}
+.enter:active{transform:translate(3px,3px);box-shadow:1px 1px #000}
+</style>
+</head>
+<body>
+<div class="scene">
+  <nav class="topbar">
+    <span>◆ RIJT.NET / 1990s EDITION</span>
+  </nav>
+  <div class="marquee"><div class="track"><span>*** WELCOME TO DAAN'S HOMEPAGE *** MEDIA DESIGN STUDENT *** BLENDER · PHOTOSHOP · AFTER EFFECTS *** SIGN MY GUESTBOOK (under construction) ***&nbsp;</span><span aria-hidden="true">*** WELCOME TO DAAN'S HOMEPAGE *** MEDIA DESIGN STUDENT *** BLENDER · PHOTOSHOP · AFTER EFFECTS *** SIGN MY GUESTBOOK (under construction) ***&nbsp;</span></div></div>
+
+  <header class="hero">
+    <h1 class="hero-title">DAAN<span>VAN DER RIJT <i class="blink">_</i></span></h1>
+    <canvas id="scene3d" aria-hidden="true"></canvas>
+  </header>
+
+  <main class="home">
+    <section class="panel">
+      <h2>Welcome</h2>
+      <p>I'm Daan, a 3D artist and media design student from the Netherlands.</p>
+      <a class="enter" href="Cv/index.html">VIEW MY CV &#9654;</a>
+    </section>
+  </main>
+  <div class="footer">THANK YOU FOR VISITING MY HOMEPAGE <span class="blink">◆</span>
+    <div class="badges"><b>BEST VIEWED IN 800×600</b><b>MADE WITH 100% POLYGONS</b><b>UNDER CONSTRUCTION</b></div></div>
+</div>
+<script>
+
+(() => {
+  const cv = document.getElementById("scene3d"), g = cv.getContext("2d");
+  const PX = 2;               // chunky pixels
+  let W, H;
+  const size = () => { W = cv.width = Math.ceil(cv.clientWidth / PX); H = cv.height = Math.ceil(cv.clientHeight / PX); };
+  const T = Math.PI * 2;
+  function surface(nu, nv, pt, col) {
+    const f = [];
+    for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++)
+      f.push({ v: [pt(i/nu,j/nv), pt((i+1)/nu,j/nv), pt((i+1)/nu,(j+1)/nv), pt(i/nu,(j+1)/nv)], c: col(i,j) });
+    return f;
+  }
+  const torus = surface(28, 12, (u,v) => { const a=u*T,b=v*T,r=.74+.28*Math.cos(b); return [r*Math.cos(a), r*Math.sin(a), .28*Math.sin(b)]; }, () => [255,106,0]);
+  const sphere = surface(20, 12, (u,v) => { const a=u*T,b=v*Math.PI; return [Math.sin(b)*Math.cos(a), Math.cos(b), Math.sin(b)*Math.sin(a)]; }, (i,j) => ((i>>1)+(j>>1))%2 ? [242,12,131] : [248,242,217]);
+  const C = [[[1,-1,-1],[1,1,-1],[1,1,1],[1,-1,1]],[[-1,-1,1],[-1,1,1],[-1,1,-1],[-1,-1,-1]],
+             [[-1,1,-1],[-1,1,1],[1,1,1],[1,1,-1]],[[-1,-1,1],[-1,-1,-1],[1,-1,-1],[1,-1,1]],
+             [[1,-1,1],[1,1,1],[-1,1,1],[-1,-1,1]],[[-1,-1,-1],[-1,1,-1],[1,1,-1],[1,-1,-1]]];
+  const cube = C.map(v => ({ v: v.map(p => p.map(x => x*.68)), c: [246,238,0] }));
+  const L = (() => { const l=[-.55,.75,.8], n=Math.hypot(...l); return l.map(x=>x/n); })();
+  function rot(p, x, y, z) {
+    let [a,b,c] = p, s, k;
+    s=Math.sin(x);k=Math.cos(x);[b,c]=[b*k-c*s,b*s+c*k];
+    s=Math.sin(y);k=Math.cos(y);[a,c]=[a*k+c*s,c*k-a*s];
+    s=Math.sin(z);k=Math.cos(z);[a,b]=[a*k-b*s,a*s+b*k];
+    return [a,b,c];
+  }
+  function poly(pts, fill) {
+    g.beginPath(); pts.forEach(p => g.lineTo(p[0], p[1])); g.closePath();
+    g.fillStyle = g.strokeStyle = fill; g.fill(); g.stroke();
+  }
+  function draw(mesh, cx, cy, s, r) {
+    const out = [];
+    for (const f of mesh) {
+      const v = f.v.map(p => rot(p, ...r));
+      // Newell normal, robust for the collapsed quads at the sphere poles
+      let n=[0,0,0];
+      for (let i=0;i<4;i++){const p=v[i],q=v[(i+1)%4];
+        n[0]+=(p[1]-q[1])*(p[2]+q[2]);n[1]+=(p[2]-q[2])*(p[0]+q[0]);n[2]+=(p[0]-q[0])*(p[1]+q[1]);}
+      let len=Math.hypot(...n); if (len<1e-9) continue;
+      n=n.map(x=>x/len);
+      const mid=[0,1,2].map(k=>(v[0][k]+v[1][k]+v[2][k]+v[3][k])/4);
+      if (mesh===sphere && n[0]*mid[0]+n[1]*mid[1]+n[2]*mid[2]<0) n=n.map(x=>-x);
+      if (mesh===torus){ // orient outward from the tube's core
+        const m=[0,1,2].map(k=>(f.v[0][k]+f.v[1][k]+f.v[2][k]+f.v[3][k])/4), h=Math.hypot(m[0],m[1]);
+        const o=rot([m[0]-.74*m[0]/h,m[1]-.74*m[1]/h,m[2]],...r);
+        if (n[0]*o[0]+n[1]*o[1]+n[2]*o[2]<0) n=n.map(x=>-x);
+      }
+      if (n[2] < -.05) continue;
+      const d=Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);
+      const rz=2*d*n[2]-L[2], sp=Math.pow(Math.max(0,rz),18)*190;
+      const col=f.c.map(x=>Math.min(255,x*(.22+.88*d)+sp)|0);
+      out.push({ z: mid[2], col: `rgb(${col})`,
+        p: v.map(q => { const k=5/(5-q[2]); return [cx+q[0]*s*k, cy-q[1]*s*k]; }) });
+    }
+    out.sort((a,b)=>a.z-b.z).forEach(f => poly(f.p, f.col));
+  }
+  function shadow(x, y, w) {
+    g.fillStyle = "rgba(0,0,0,.35)"; g.beginPath(); g.ellipse(x, y, w, w*.18, 0, 0, T); g.fill();
+  }
+  function mountains(hz) {
+    const peaks = (W < 380 ? [[.16,.16,.3],[.83,.17,.5],[.63,.31,.88]] : [[.53,.16,.5],[.88,.12,.48],[.72,.25,.88]]);
+    for (const [x,w,h] of peaks) {
+      const cx=x*W, hw=w*W, top=hz-h*hz*.85, m=cx+hw*.18;
+      poly([[cx-hw,hz],[cx,top],[m,hz]], "#14a02c");
+      poly([[cx,top],[cx+hw,hz],[m,hz]], "#043d0d");
+      const t=.27;
+      poly([[cx,top],[cx-hw*t,top+(hz-top)*t],[cx+(m-cx)*t,top+(hz-top)*t]], "#f8f2d9");
+      poly([[cx,top],[cx+hw*t,top+(hz-top)*t],[cx+(m-cx)*t,top+(hz-top)*t]], "#9aa8d8");
+    }
+  }
+  function frame(ms) {
+    const t = ms/1000;
+    g.clearRect(0,0,W,H); g.lineWidth = .6; g.lineJoin = "round";
+    const m = W < 380, b = Math.sin(t*1.6), a = H*.04;
+    mountains(H*(m ? .63 : .66));
+    if (m) {
+      const s = W*.125, y = H*.76;
+      shadow(W*.19,H*.97,s); shadow(W*.51,H*.97,s*.8); shadow(W*.82,H*.97,s*.8);
+      draw(torus,  W*.19, y+b*a, s, [.75+.45*Math.sin(t*.8), .55*Math.sin(t*.6), t*.5]);
+      draw(sphere, W*.51, y-b*a, s*.82, [.35, t*.8, -.25]);
+      draw(cube,   W*.82, y+b*a, s*.85, [t*.6+.5, t*.85, .2]);
+    } else {
+      const s = Math.min(H*.53, W*.19);
+      shadow(W*.84,H*.95,s*.8); shadow(W*.62,H*.96,s*.5); shadow(W*.955-s*.1,H*.97,s*.35);
+      draw(torus,  W*.84, H*.4+b*a*1.5, s*.62, [.75+.45*Math.sin(t*.8), .55*Math.sin(t*.6), t*.5]);
+      draw(sphere, W*.62, H*.67-b*a*1.6, s*.39, [.35, t*.8, -.25]);
+      draw(cube,   W*.945, H*.74+b*a*1.4, s*.31, [t*.6+.5, t*.85, .2]);
+    }
+  }
+  let last = -99;
+  function loop(ms) {           // ~20fps, suitably 1996
+    if (ms - last > 48) { frame(ms); last = ms; }
+    requestAnimationFrame(loop);
+  }
+  new ResizeObserver(() => { size(); frame(performance.now()); }).observe(cv);
+  size(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Daan van der Rijt — 3D artist and media design student.">
-<title>Daan van der Rijt — Homepage</title>
+<meta name="description" content="Daan van der Rijt — creative CV and portfolio profile.">
+<title>Daan van der Rijt — 3D Web CV</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto+Mono:wght@400;500;700&display=swap');
 
@@ -136,16 +136,17 @@ body:before{
  .panel:after{display:none}
  .tag{background:none;color:#10102b;border:1px solid #15166b;box-shadow:none}
 }
-.home{position:relative;z-index:3;max-width:620px;margin:10px auto 0;text-align:center}
-.home .panel{min-height:0}
-.enter{display:inline-block;margin:18px 0 6px;font:12px "Press Start 2P",monospace;color:#fff;text-decoration:none;background:#ed087a;border:3px outset #ff91c8;padding:15px 18px;box-shadow:4px 4px #000;animation:btnGlow 2s ease-in-out infinite}
-.enter:active{transform:translate(3px,3px);box-shadow:1px 1px #000}
 </style>
 </head>
 <body>
 <div class="scene">
   <nav class="topbar">
-    <span>◆ RIJT.NET / 1990s EDITION</span>
+    <span>◆ PERSONAL FILE / 1990s EDITION</span>
+    <div class="controls">
+      <a href="/">&#9664; HOME</a>
+      <a href="#about">ENTER CV</a>
+      <button id="printBtn" type="button">PRINT CV</button>
+    </div>
   </nav>
   <div class="marquee"><div class="track"><span>*** WELCOME TO DAAN'S HOMEPAGE *** MEDIA DESIGN STUDENT *** BLENDER · PHOTOSHOP · AFTER EFFECTS *** SIGN MY GUESTBOOK (under construction) ***&nbsp;</span><span aria-hidden="true">*** WELCOME TO DAAN'S HOMEPAGE *** MEDIA DESIGN STUDENT *** BLENDER · PHOTOSHOP · AFTER EFFECTS *** SIGN MY GUESTBOOK (under construction) ***&nbsp;</span></div></div>
 
@@ -154,17 +155,70 @@ body:before{
     <canvas id="scene3d" aria-hidden="true"></canvas>
   </header>
 
-  <main class="home">
-    <section class="panel">
-      <h2>Welcome</h2>
-      <p>I'm Daan, a 3D artist and media design student from the Netherlands.</p>
-      <a class="enter" href="/cv/">VIEW MY CV &#9654;</a>
-    </section>
-  </main>
-  <div class="footer">THANK YOU FOR VISITING MY HOMEPAGE <span class="blink">◆</span>
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="side-block">
+        <h2>Personal details</h2>
+        <p><b>Born:</b><br>7 March 2006</p>
+        <p><b>Address:</b><br>De Els 25<br>5741 DN Beek en Donk<br>The Netherlands</p>
+        <p><b>Email:</b><br><a href="mailto:Daanvanderrijt@gmail.com">Daanvanderrijt@gmail.com</a></p>
+      </section>
+      <section class="side-block">
+        <h2>Education</h2>
+        <p><b>SintLucas Eindhoven</b><br>MBO Level 4 — Media Design<br>2024–Present<br>Diploma: Not yet obtained</p>
+        <p><b>Summa College</b><br>MBO Level 4 — Software Development<br>2021–2023<br>Diploma: Not obtained</p>
+        <p><b>Commanderij College De Laarbeecke</b><br>VMBO-T<br>2017–2022<br>Diploma: Obtained</p>
+      </section>
+      <section class="side-block">
+        <h2>Languages</h2>
+        <p>Dutch — Highly proficient</p>
+        <p>English — Highly proficient</p>
+      </section>
+      <section class="side-block">
+        <h2>Interests</h2>
+        <p>Video games · Music · Film</p>
+      </section>
+    </aside>
+
+    <main class="main">
+      <section class="panel" id="about">
+        <h2>About me</h2>
+        <p>I'm a creative student with an interest in visual design, digital media and technology. I enjoy exploring ideas, learning new software and bringing concepts to life through creative projects. I'm an artist who specialises in 3D art, and I grow with every project I finish. My goal is to never find my ceiling and to keep growing exponentially.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Work experience</h2>
+        <div class="entry">
+          <div class="entry-head"><strong>PLUS Wijman — Store Assistant</strong><span class="date">2019–2024</span></div>
+          <p class="sub">Responsibilities: Restocking shelves and keeping the store organised.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Software skills</h2>
+        <div class="tags">
+          <span class="tag">Blender — Highly proficient</span>
+          <span class="tag">Photoshop — Proficient</span>
+          <span class="tag">Microsoft Office — Proficient</span>
+          <span class="tag">After Effects — Intermediate</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Personal skills</h2>
+        <div class="entry">
+          <p><b>Problem-solving:</b> Highly proficient</p>
+          <p><b>Time management:</b> Proficient</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <div class="footer">THANK YOU FOR VISITING MY DIGITAL CV <span class="blink">◆</span>
     <div class="badges"><b>BEST VIEWED IN 800×600</b><b>MADE WITH 100% POLYGONS</b><b>UNDER CONSTRUCTION</b></div></div>
 </div>
 <script>
+document.getElementById("printBtn").addEventListener("click", () => window.print());
 
 (() => {
   const cv = document.getElementById("scene3d"), g = cv.getContext("2d");
